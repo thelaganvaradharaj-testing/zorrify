@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function fetchPublicSongs() {
         if (!db) return;
         try {
-            const snapshot = await db.collection('songs').orderBy('order').get();
+            const snapshot = await db.collection('songs').orderBy('createdAt', 'desc').get();
             songs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 
             const activePage = document.querySelector('.nav-item.active-nav-item');
