@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Zorrify</title>
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Your Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDKs (v8) - These are the official online versions that worked on GitHub Pages -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+</head>
+
+<body class="bg-black text-white overflow-hidden">
+
+    <!-- Login Page (Visible by default) -->
+    <div id="login-page" class="h-screen w-screen flex flex-col justify-center items-center text-center p-4">
+        <div class="mb-8">
+            <i class="fas fa-music text-6xl text-green-500"></i>
+            <h1 class="text-5xl font-bold mt-4">Zorrify</h1>
+            <p class="text-gray-400 mt-2">Personalized Music Recommendations</p>
+        </div>
+        <button id="login-btn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full flex items-center space-x-3 transition-transform transform hover:scale-105">
+            <i class="fab fa-google"></i>
+            <span>Sign in with Google</span>
+        </button>
+    </div>
+
+    <!-- Main App Container (Initially Hidden) -->
+    <div id="app-container" class="main-container h-screen w-screen flex-col hidden">
+        <main id="main-content" class="flex-grow overflow-y-auto pb-32"></main>
+
+        <footer id="player-bar" class="bg-gray-800 fixed bottom-16 left-0 right-0 h-16 p-2 flex items-center justify-between cursor-pointer z-20 hidden">
+            <div class="flex items-center min-w-0">
+                <img id="player-bar-album-art" class="w-12 h-12 rounded-md mr-3">
+                <div class="truncate">
+                    <h3 id="player-bar-song-title" class="font-semibold text-sm truncate"></h3>
+                    <p id="player-bar-song-artist" class="text-xs text-gray-400 truncate"></p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 pr-2">
+                <button id="player-bar-play-pause-btn" class="w-10 h-10 text-2xl"></button>
+            </div>
+        </footer>
+
+        <nav class="bg-black fixed bottom-0 left-0 right-0 h-16 flex justify-around items-center z-20 border-t border-gray-800">
+             <button class="nav-item text-gray-400 text-center w-full" data-page="home"><svg class="h-6 w-6 mx-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M12.71 2.29a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42A1 1 0 0 0 3 13h1v7a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-4h4v4a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-7h1a1 1 0 0 0 .71-1.71z" /></svg><p class="text-xs mt-1">Home</p></button>
+             <button class="nav-item text-gray-400 text-center w-full" data-page="search"><svg class="h-6 w-6 mx-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M21.71 20.29L18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7a7 7 0 0 1-7 7Z" /></svg><p class="text-xs mt-1">Search</p></button>
+             <button class="nav-item text-gray-400 text-center w-full" data-page="library"><svg class="h-6 w-6 mx-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-8 2h2v12H10zm-4 0h2v12H6zm8 0h2v12h-2z" /></svg><p class="text-xs mt-1">Library</p></button>
+        </nav>
+    </div>
+
+    <div id="now-playing-page" class="fixed inset-0 bg-gradient-to-b from-gray-700 to-black w-screen z-50 transform translate-y-full transition-transform duration-300 ease-in-out p-4 flex flex-col h-dynamic-screen">
+    
+        <div class="flex-shrink-0 flex justify-between items-center">
+            <button id="collapse-player-btn" class="text-2xl"><i class="fas fa-chevron-down"></i></button>
+            <h2 class="font-semibold">Now Playing</h2>
+            <div class="w-8"></div>
+        </div>
+        
+        <div class="flex-grow flex flex-col justify-center items-center mt-4 min-h-0">
+            <img id="now-playing-album-art" src="https://placehold.co/300x300/1a202c/ffffff?text=🎵" class="w-full max-w-xs rounded-lg shadow-lg mb-8">
+            <div class="text-center w-full px-4">
+                <h3 id="now-playing-song-title" class="text-2xl font-bold truncate"></h3>
+                <p id="now-playing-song-artist" class="text-lg text-gray-300 truncate"></p>
+            </div>
+        </div>
+        
+        <div class="flex-shrink-0">
+            <div class="mt-2 flex items-center space-x-2">
+                <span id="current-time" class="text-xs">0:00</span>
+                <input type="range" id="progress-bar" class="player-progress-bar w-full h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer" value="0" max="100">
+                <span id="duration" class="text-xs">0:00</span>
+            </div>
+            <div class="flex justify-around items-center mt-4 text-2xl">
+                <button id="skip-btn" title="Skip Song"><i class="fas fa-ban text-gray-400"></i></button>
+                <button id="prev-btn" title="Previous Song"><i class="fas fa-step-backward text-4xl"></i></button>
+                <button id="play-pause-btn" class="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center text-3xl"></button>
+                <button id="next-btn" title="Next Song"><i class="fas fa-step-forward text-4xl"></i></button>
+                <button id="loop-btn" title="Loop Song"><i class="fas fa-redo text-gray-400"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-player"></audio>
+
+    <!-- Your App's Logic -->
+    <script src="script.js?v=2"></script>
+</body>
+</html>
+
