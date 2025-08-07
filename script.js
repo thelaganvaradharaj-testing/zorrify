@@ -185,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function fetchPublicSongs() {
         if (!db) return;
         try {
-            const snapshot = await db.collection('songs').orderBy('createdAt', 'desc').get();
+            const snapshot = await db.collection('songs').orderBy('order').get();
             songs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 
             const activePage = document.querySelector('.nav-item.active-nav-item');
@@ -246,8 +246,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const filtered = songs.filter(s => s.title?.toLowerCase().includes(term) || s.artist?.toLowerCase().includes(term));
         renderSongList(document.getElementById('search-results'), filtered);
     }
-
-    // --- PLAYER LOGIC ---
     // --- PLAYER LOGIC ---
     function playSong(index) {
         if (index < 0 || index >= songs.length) return;
