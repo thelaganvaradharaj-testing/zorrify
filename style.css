@@ -1,0 +1,47 @@
+body {
+    font-family: 'Inter', sans-serif;
+    overscroll-behavior-y: contain;
+}
+
+.main-container, #login-page {
+    background: #121212;
+}
+
+.home-gradient {
+    background: linear-gradient(to bottom, #222, #121212 40%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.player-progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 5px rgba(29, 185, 84, 0);
+}
+
+.player-progress-bar:hover::-webkit-slider-thumb {
+    background: #1DB954;
+    box-shadow: 0 0 10px #1DB954;
+}
+
+.active-nav-item svg,
+.active-nav-item p {
+    color: #ffffff;
+}
+.h-dynamic-screen {
+    height: 100vh; /* Fallback for older browsers */
+    height: 100dvh; /* Dynamic viewport height, respects mobile browser UI */
+}
